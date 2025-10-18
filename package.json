@@ -1,0 +1,33 @@
+{
+  "name": "insta-cravings",
+  "version": "1.0.0",
+  "description": "Satisfy your Cravings, Instantly !",
+  "scripts": {
+    "test": "jest",
+    "start": "parcel index.html",
+    "build": "parcel build index.html"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/shailesh5751/Insta-Cravings.git"
+  },
+  "keywords": [
+    "food",
+    "delivery",
+    "swiggy",
+    "zomato"
+  ],
+  "author": "Shailesh More",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/shailesh5751/Insta-Cravings/issues"
+  },
+  "homepage": "https://github.com/shailesh5751/Insta-Cravings#readme",
+  "dependencies": {
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "parcel": "^2.16.0"
+  }
+}
