@@ -1,6 +1,6 @@
 import React from "react";
 import ReactDOM from "react-dom/client"
-
+import restaurantList from './restaurants.json';
 /*
     Header
         Logo
@@ -33,14 +33,27 @@ const Header = () => {
     )
 }
 
-const RestaurantCard = () => {
+const RestaurantCard = (props) => {
+    const { resData } = props
+    const info = resData?.card?.card?.info;
+    const {
+        name,
+        cloudinaryImageId,
+        costForTwo,
+        address,
+        cuisines,
+        avgRating,
+        sla
+    } = info;
     return (
         <div className="restaurant-card">
-            <img className="res-logo" alt="res-logo" src="https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,w_660/RX_THUMBNAIL/IMAGES/VENDOR/2025/10/7/1b4ac334-8ff7-42f8-9a89-c018ec1ab25b_1045201.JPG"/>
-            <h3>Meghana Foods</h3>
-            <h4>North Indian, Chinese, Italian</h4>
-            <h4>4.4 stars</h4>
-            <h4>38 minutes</h4>
+            <img className="res-logo" alt="res-logo" src={"https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,w_264,h_288,c_fill/"+cloudinaryImageId} />
+            <h3>{ name || "Unnamed Restaurant"}</h3>
+            <h4>{ cuisines.join(", ") }</h4>
+            <h4>⭐ {avgRating}</h4>
+            <h4>₹ {costForTwo / 100} For Two</h4>
+            {/* <h4>{ address }</h4> */}
+            <h4>🕒 { sla.deliveryTime } min</h4>
         </div>
     )
 }
@@ -52,21 +65,8 @@ const Body = () => {
                 Search
             </div>
             <div className="restaurant-container">
-                <RestaurantCard/>
-                <RestaurantCard/>
-                <RestaurantCard/>
-                <RestaurantCard/>
-                <RestaurantCard/>
-                <RestaurantCard/>
-                <RestaurantCard/>
-                <RestaurantCard/>
-                <RestaurantCard/>
-                <RestaurantCard/>
-                <RestaurantCard/>
-                <RestaurantCard/>
-                <RestaurantCard/>
-                <RestaurantCard/>
-                <RestaurantCard/>
+                {restaurantList.cards.map((restaurant)=>(
+                    <RestaurantCard key={restaurant.card.card.info.id } resData={restaurant}/> ))}
             </div>
         </div>
     )
