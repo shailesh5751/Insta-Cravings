@@ -1,5 +1,4 @@
-{
-  "cards": [
+const restaurantList = [
     {
       "card": {
         "card": {
@@ -6566,5 +6565,6 @@
         }
       }
     }
-  ]
-}
+]
+
+export default restaurantList;
